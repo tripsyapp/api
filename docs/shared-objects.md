@@ -201,9 +201,11 @@ Detail item:
   "name": "Flight to Rome",
   "transportation_type": "airplane",
   "departure_description": "JFK",
+  "departure_location_type": "airport",
   "departure_at": "2026-05-31T22:30:00Z",
   "departure_timezone": "America/New_York",
   "arrival_description": "FCO",
+  "arrival_location_type": "airport",
   "arrival_at": "2026-06-01T10:30:00Z",
   "arrival_timezone": "Europe/Rome",
   "company": "ITA Airways",
@@ -231,7 +233,7 @@ Detail item:
   "price": 78.5,
   "currency": "EUR",
   "owner": 1,
-  "trip": 42
+  "type": null
 }
 ```
 

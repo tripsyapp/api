@@ -56,7 +56,7 @@ The invitee must be a confirmed favorite or share another active trip with the c
 
 ## `PATCH /v1/trip/{trip_id}/collaborator/{user_id}/permissions`
 
-Updates an existing member's permissions. The direct API requires a numeric `user_id`; CLI/MCP clients resolve their `me` shortcut before sending the request.
+Updates permissions for a member or a pending invitee. Editing an invitation leaves it pending. The direct API requires a numeric `user_id`; CLI/MCP clients resolve their `me` shortcut before sending the request.
 
 Writable boolean fields:
 

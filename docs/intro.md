@@ -47,14 +47,14 @@ Most list endpoints return paginated responses:
 
 ```json
 {
-  "count": 2,
+  "count": 0,
   "next": null,
   "previous": null,
   "results": []
 }
 ```
 
-`GET /v1/trips` is the exception and returns:
+Both `GET /v1/trips` and `GET /v1/categories` return an unpaginated list with a single `results` field.
 
 ```json
 {
@@ -62,7 +62,13 @@ Most list endpoints return paginated responses:
 }
 ```
 
-`GET /v2/trips` and `/v2/trip/...` list endpoints use the standard paginated envelope. Detail endpoints return a single object. `GET /v1/categories` returns an unpaginated `results` envelope.
+The v2 lists for trips, itinerary items, documents, and emails return up to 50 results per page. Follow `next` until it is null. Detail endpoints return a single object.
+
+## Incremental sync
+
+Use `updatedSince` to request changes since a UTC timestamp. The server includes a two-day overlap and falls back to a full list for an invalid timestamp. Update existing entries by ID to avoid duplicates.
+
+For trip, itinerary, and v2 attachment lists, request `deleted=true` separately to get deleted IDs. Omit `deleted` entirely for active results. Even `deleted=false` selects deleted records.
 
 ## Field filtering
 
@@ -129,6 +135,7 @@ See [Documents](./documents.md) for the complete attachment and upload flows.
 - `GET|POST /v1/trips`
 - `GET|PUT|PATCH|DELETE /v1/trips/{id}`
 - `GET /v2/trips`
+- `POST /v2/trip/merge`
 
 ### Itinerary objects
 

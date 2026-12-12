@@ -27,7 +27,7 @@ Permissions: caller must be allowed to see trip expenses.
       "price": 78.5,
       "currency": "EUR",
       "owner": 1,
-      "trip": 42
+      "type": null
     }
   ]
 }
@@ -35,7 +35,7 @@ Permissions: caller must be allowed to see trip expenses.
 
 ## `POST /v1/trip/{trip_id}/expenses`
 
-Creates an expense.
+Creates an expense in the trip identified by the URL. The response omits the `trip` field.
 
 Authentication: required.
 
@@ -44,6 +44,7 @@ Permissions: caller must be allowed to edit trip expenses.
 Writable fields:
 
 - `title`
+- `type` (optional string)
 - `date`
 - `price`
 - `currency`
@@ -90,7 +91,7 @@ Permissions: trip must be accessible to the caller.
 
 ```json
 {
-  "count": 2,
+  "count": 1,
   "next": null,
   "previous": null,
   "results": [

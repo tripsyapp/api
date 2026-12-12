@@ -7,7 +7,9 @@ title: Trips
 
 ## V2 trip fetch endpoints
 
-V2 trip routes are read-only. Use the existing v1 routes for creating, updating, and deleting.
+Use v2 for paginated reads and [merging trips](#merge-trips). Use v1 to create, update, or delete a trip.
+
+To display a list of trip names and dates, request `GET /v2/trips?fields=id,name,starts_at,ends_at`. Omitting `guests` and `collaborators` lets the server skip loading the roster and counting collaborators.
 
 ## `GET /v2/trips`
 
@@ -27,12 +29,11 @@ Query parameters:
 
 Notes:
 
-- Paginated at 100 trips per page.
+- Follow the [v2 pagination and sync rules](./intro.md#list-envelopes).
 - Accepts timestamps such as `2026-03-17T00:00:00Z`.
-- The implementation subtracts 2 days before filtering `updatedSince`.
-- Includes trips changed directly or through nested emails, permissions, activities, hostings, transportations, and expenses.
+- Includes trips changed directly or through nested documents, emails, permissions, activities, hostings, transportations, and expenses.
 - Collaborator trips are always included in the filtered response.
-- `emails` are never embedded in the v2 trip payload.
+- The v2 trip payload omits `emails` and `documents`.
 - `collaborators_count` is not returned; use `collaborators`.
 - When `deleted=true` is present, each result contains only `id`.
 
@@ -93,9 +94,8 @@ Query parameters:
 
 Notes:
 
-- Paginated at 100 objects per page.
-- `emails` are never embedded in v2 child-object list payloads.
-- `updatedSince` includes the object's own `updated_at` changes and related email updates.
+- Follow the [v2 pagination and sync rules](./intro.md#list-envelopes).
+- `updatedSince` includes changes to the item and to visible documents and emails attached to it.
 - Deleted child objects are returned only when the parent trip is still active and accessible.
 - When `deleted=true` is present, each result contains only `id`.
 - `price` and `currency` may be omitted when the caller cannot see expenses.
@@ -112,12 +112,7 @@ curl -X GET "https://api.tripsy.app/v2/trip/42/transportations?transportationTyp
   -H "Authorization: Token YOUR_TOKEN_HERE"
 ```
 
-Success response:
-
-- Paginated list envelope.
-- Hostings use the same fields as the hosting object, except `emails`.
-- Activities use the same fields as the activity object, except `emails`.
-- Transportations use the same fields as the transportation object, except `emails`.
+The results use [hosting](./shared-objects.md#hosting-object), [activity](./shared-objects.md#activity-object), or [transportation](./shared-objects.md#transportation-object) fields and omit `emails` and `documents`. Fetch attachments separately when needed.
 
 ## `GET /v2/trip/{trip_id}/hosting/{id}`
 ## `GET /v2/trip/{trip_id}/activity/{id}`
@@ -143,6 +138,37 @@ Use the [email list/detail routes](./email-and-inbox.md#attached-booking-emails)
 
 See the [attached booking-email guide](./email-and-inbox.md#attached-booking-emails) for exact child scope, permissions, pagination, and individual retrieval. Existing email section anchors remain available here.
 
+## `POST /v2/trip/merge` {#merge-trips}
+
+Merge two distinct active trips you own. You need document visibility and edit rights on both trips. The source cannot contain imported emails owned by someone else.
+
+**Review sharing before merging.** The destination combines permissions from both trips, which can give guests access to additional content. The merge moves itinerary items, attachments, and expenses, expands the destination date range to cover both dated trips, and deletes the original trip. The changes succeed or fail together.
+
+Generate a new UUID for each merge and keep it until you receive a receipt.
+
+```json
+{
+  "request_id": "060526f5-8cff-4db9-a886-8e6708189679",
+  "original_trip_id": 42,
+  "destination_trip_id": 73
+}
+```
+
+A successful merge returns `200 OK` with the three request fields, `status: "completed"`, and the destination's `starts_at` and `ends_at` as dates or null. Invalid input returns `400`. A permission denial returns `403` with `status: "rejected"`.
+
+If a response is lost or a concurrent change causes a `409`, retry with the same account, UUID, and trip IDs. A completed or rejected request returns its saved receipt. Reusing the UUID for a different pair returns `409`.
+
+## Itinerary writes
+
+The v1 activity, hosting, and transportation endpoints share these rules.
+
+- Creating a duplicate of the same item type in the same trip with an `internal_identifier` longer than five characters returns an empty `200 OK`.
+- Send `assigned_users` as an array of trip member IDs. Send an empty array to clear assignments.
+- The server ignores changes to `price` and `currency` without expense visibility and edit rights. Document visibility and edit rights are required to change `provider_document` and `provider_reservation_description`.
+- To move an item, send `update_trip` with the destination trip ID in a separate update. Other edits in that request are ignored. You must be able to edit both trips. The item owner and assignees must belong to the destination, and any attached emails must be yours.
+- Moving or deleting an item with protected expense or document data requires visibility and edit rights for that data on every affected trip.
+- A successful move returns an empty `200 OK`. A concurrent change can return `409 Conflict`.
+
 ## `GET /v1/trips`
 
 Lists trips accessible to the authenticated user.
@@ -154,6 +180,7 @@ Accessible means the caller is the trip owner, an edit collaborator, or a view c
 Query parameters:
 
 - `updatedSince` optional ISO-8601 datetime
+- `deleted=true` optional to return only deleted trip IDs
 - `fields=...` optional
 - `fields!=...` optional
 
@@ -234,6 +261,8 @@ Important behavior:
 
 Returns one trip accessible to the current user.
 
+For all four `/v1/trips/{id}` methods, a numeric value selects the database ID. You can also use a nonnumeric `internal_identifier`. A missing, deleted, inaccessible, or ambiguous match returns `404`.
+
 Authentication: required.
 
 Success response: trip object.
@@ -241,7 +270,7 @@ Success response: trip object.
 ## `PUT /v1/trips/{id}`
 ## `PATCH /v1/trips/{id}`
 
-Updates a trip.
+Updates a trip the caller can edit.
 
 Authentication: required.
 
@@ -255,7 +284,7 @@ Success response: trip object.
 
 ## `DELETE /v1/trips/{id}`
 
-Deletes a trip.
+Only the owner can delete a trip.
 
 Authentication: required.
 
