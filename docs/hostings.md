@@ -15,6 +15,7 @@ Permissions: trip must be accessible to the caller.
 Query parameters:
 
 - `updatedSince=...` optional
+- `deleted=true` optional to return only deleted IDs
 - `fields=...` optional
 - `fields!=...` optional
 
@@ -41,9 +42,13 @@ Authentication: required.
 
 Permissions: trip must be editable by the caller.
 
+See [itinerary writes](./trips.md#itinerary-writes) for duplicate handling, assignments, and field permissions.
+
 Writable fields:
 
 - `internal_identifier`
+- `assigned_users`
+- `sort_order`
 - `hidden`
 - `starts_at`
 - `ends_at`
@@ -54,12 +59,15 @@ Writable fields:
 - `longitude`
 - `latitude`
 - `phone`
+- `custom_icon`
+- `custom_color`
 - `apple_maps_id`
 - `room_type`
 - `room_number`
 - `website`
 - `notes`
 - `provider_location_url`
+- `provider_document`
 - `provider_reservation_code`
 - `provider_reservation_description`
 - `google_places_id`
@@ -83,10 +91,6 @@ curl -X POST "https://api.tripsy.app/v1/trip/42/hostings" \
 
 Success: `201 Created` with the created hosting object.
 
-Important behavior:
-
-- Duplicate `internal_identifier` in the same trip returns empty `200`.
-
 ## Detail endpoint
 
 Routes:
@@ -101,11 +105,7 @@ Permissions:
 - `GET`: trip accessible
 - `PUT|PATCH|DELETE`: trip editable
 
-Special update field:
-
-- `update_trip` integer, optional
-
-If `update_trip` is present, the hosting is moved to the new trip and the success response is empty `200`.
+To move this item, follow the [`update_trip` rules](./trips.md#itinerary-writes).
 
 Normal update success: full hosting object.
 

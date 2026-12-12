@@ -15,6 +15,7 @@ Permissions: trip must be accessible to the caller.
 Query parameters:
 
 - `updatedSince=...` optional
+- `deleted=true` optional to return only deleted IDs
 - `transportationType=...` optional exact-match filter
 - `fields=...` optional
 - `fields!=...` optional
@@ -43,9 +44,13 @@ Authentication: required.
 
 Permissions: trip must be editable by the caller.
 
+See [itinerary writes](./trips.md#itinerary-writes) for duplicate handling, assignments, and field permissions.
+
 Writable fields:
 
 - `internal_identifier`
+- `assigned_users`
+- `sort_order`
 - `hidden`
 - `name`
 - `description`
@@ -57,12 +62,18 @@ Writable fields:
 - `departure_at`
 - `departure_timezone`
 - `departure_address`
+- `departure_location_type`
+- `departure_custom_icon`
+- `departure_custom_color`
 - `departure_longitude`
 - `departure_latitude`
 - `arrival_description`
 - `arrival_at`
 - `arrival_timezone`
 - `arrival_address`
+- `arrival_location_type`
+- `arrival_custom_icon`
+- `arrival_custom_color`
 - `arrival_longitude`
 - `arrival_latitude`
 - `company`
@@ -80,12 +91,20 @@ Writable fields:
 - `flight_aware_identifier`
 - `automatic_updates`
 - `provider_url`
+- `provider_document`
 - `provider_reservation_code`
 - `provider_reservation_description`
 - `distance_meters`
 - `price`
 - `currency`
 - `departure_apple_maps_id`
+- `arrival_apple_maps_id`
+
+Use one of the following values for `transportation_type` and the `transportationType` filter.
+
+`airplane`, `bike`, `bus`, `car`, `roadtrip`, `cruise`, `ferry`, `motorcycle`, `subway`, `train`, `transfer`, `walk`.
+
+The optional `departure_location_type` and `arrival_location_type` describe each place independently of the travel mode. For example, use `airport` for an airport or `museum` for a museum. Send `null` to clear either field.
 
 ```bash
 curl -X POST "https://api.tripsy.app/v1/trip/42/transportations" \
@@ -95,9 +114,11 @@ curl -X POST "https://api.tripsy.app/v1/trip/42/transportations" \
     "name": "Flight to Rome",
     "transportation_type": "airplane",
     "departure_description": "JFK",
+    "departure_location_type": "airport",
     "departure_at": "2026-05-31T22:30:00Z",
     "departure_timezone": "America/New_York",
     "arrival_description": "FCO",
+    "arrival_location_type": "airport",
     "arrival_at": "2026-06-01T10:30:00Z",
     "arrival_timezone": "Europe/Rome",
     "company": "ITA Airways",
@@ -121,11 +142,7 @@ Permissions:
 - `GET`: trip accessible
 - `PUT|PATCH|DELETE`: trip editable
 
-Special update field:
-
-- `update_trip` integer, optional
-
-If `update_trip` is present, the transportation item is moved to the new trip and the success response is empty `200`.
+To move this item, follow the [`update_trip` rules](./trips.md#itinerary-writes).
 
 Normal update success: full transportation object.
 

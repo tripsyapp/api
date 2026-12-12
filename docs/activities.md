@@ -15,6 +15,7 @@ Permissions: trip must be accessible to the caller.
 Query parameters:
 
 - `updatedSince=...` optional
+- `deleted=true` optional to return only deleted IDs
 - `activityType=...` optional exact-match filter
 - `fields=...` optional
 - `fields!=...` optional
@@ -45,9 +46,13 @@ Permissions: trip must be editable by the caller.
 
 Use a documented built-in `activity_type` (for example, `tour`) or a visible [custom category slug](./categories.md). Custom slugs apply only to activities.
 
+See [itinerary writes](./trips.md#itinerary-writes) for duplicate handling, assignments, and field permissions.
+
 Writable fields:
 
 - `internal_identifier`
+- `assigned_users`
+- `sort_order`
 - `hidden`
 - `activity_type`
 - `period`
@@ -63,9 +68,12 @@ Writable fields:
 - `longitude`
 - `latitude`
 - `notes`
+- `custom_icon`
+- `custom_color`
 - `apple_maps_id`
 - `timezone`
 - `provider_location_url`
+- `provider_document`
 - `provider_reservation_code`
 - `provider_reservation_description`
 - `google_places_id`
@@ -104,11 +112,7 @@ Permissions:
 - `GET`: trip accessible
 - `PUT|PATCH|DELETE`: trip editable
 
-Special update field:
-
-- `update_trip` integer, optional
-
-If `update_trip` is present, the activity is moved to the new trip and the success response is empty `200`.
+To move this item, follow the [`update_trip` rules](./trips.md#itinerary-writes).
 
 Normal update success: full activity object.
 
