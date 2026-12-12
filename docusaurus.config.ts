@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Tripsy Public API',
   tagline: 'Build integrations with Tripsy trips, itinerary items, and account data.',
-  favicon: 'img/logo.svg',
+  favicon: 'img/logo.png',
 
   url: 'https://docs.api.tripsy.app',
   baseUrl: '/',
@@ -48,7 +48,7 @@ const config: Config = {
       title: 'Tripsy API',
       logo: {
         alt: 'Tripsy API',
-        src: 'img/logo.svg',
+        src: 'img/logo.png',
       },
       items: [
         {
