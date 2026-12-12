@@ -25,7 +25,9 @@ https://api.tripsy.app/auth
 
 Request bodies use `application/json` unless an endpoint says otherwise. Response bodies are generally JSON; some successful updates and deletes have an empty body, and email verification links render an HTML page.
 
-## Datetimes
+## Dates and times {#datetimes}
+
+Expense dates use `YYYY-MM-DD`, for example `2026-06-03`.
 
 Datetimes use UTC ISO-8601:
 

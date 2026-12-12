@@ -4,6 +4,8 @@ title: Expenses and Collaborators
 
 # Expenses and Collaborators
 
+When creating or updating an expense, send `date` as a calendar date in `YYYY-MM-DD` format. Omit the time and time zone.
+
 ## `GET /v1/trip/{trip_id}/expenses`
 
 Lists expenses for a trip.
@@ -21,7 +23,7 @@ Permissions: caller must be allowed to see trip expenses.
     {
       "id": 404,
       "title": "Dinner",
-      "date": "2026-06-03T20:00:00Z",
+      "date": "2026-06-03",
       "price": 78.5,
       "currency": "EUR",
       "owner": 1,
@@ -54,7 +56,7 @@ curl -X POST "https://api.tripsy.app/v1/trip/42/expenses" \
     "title": "Dinner",
     "currency": "EUR",
     "price": 78.5,
-    "date": "2026-06-03T20:00:00Z"
+    "date": "2026-06-03"
   }'
 ```
 
