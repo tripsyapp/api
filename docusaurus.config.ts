@@ -17,7 +17,7 @@ const config: Config = {
   onBrokenLinks: 'throw',
   markdown: {
     hooks: {
-      onBrokenMarkdownLinks: 'warn',
+      onBrokenMarkdownLinks: 'throw',
     },
   },
 
@@ -58,8 +58,8 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://api.tripsy.app',
-          label: 'API',
+          to: '/#route-summary',
+          label: 'API routes',
           position: 'right',
         },
         {
@@ -80,8 +80,8 @@ const config: Config = {
               href: 'https://tripsy.app',
             },
             {
-              label: 'API',
-              href: 'https://api.tripsy.app',
+              label: 'API routes',
+              to: '/#route-summary',
             },
           ],
         },
