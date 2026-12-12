@@ -15,6 +15,8 @@ These are the most common response codes across the exposed API surface:
 - `403 Forbidden`
 - `404 Not Found`
 - `405 Method Not Allowed`
+- `409 Conflict`
+- `429 Too Many Requests`
 
 Typical meanings:
 
@@ -23,6 +25,8 @@ Typical meanings:
 - `403`: authenticated but not allowed to access or modify the target object
 - `404`: object not found, or object does not belong to the caller
 - `405`: method not supported by the endpoint
+- `409`: the resource changed or a request conflicts with an earlier operation
+- `429`: rate limit reached. Wait for the interval in `Retry-After` before retrying.
 
 For document and attached-email routes, `403` also covers missing document visibility/edit permission, an owner's inactive Pro subscription, and inaccessible parent objects. Attachment detail routes return `404` for an absent or deleted attachment after parent authorization succeeds. Invalid, expired, or mismatched file upload receipts return `400`.
 

@@ -29,14 +29,14 @@ curl -X GET "https://api.tripsy.app/v1/me" \
 - `POST /auth/password/reset/`
 - `POST /auth/password/reset/confirm/`
 - `GET /v1/emails/{hash}/verify` (verification link)
-- `POST /v1/storage/uploads` for public profile photos and trip covers only
+- `POST /v1/storage/uploads` for profile photos and trip covers without a parent trip
 
 ## Authenticated routes
 
 - `POST /auth/logout/`
 - `GET|PUT|PATCH /auth/user/`
 - `POST /auth/password/change/`
-- all `/v1/...` and `/v2/...` routes not listed above as public; private document upload preparation always requires authentication
+- all other `/v1/...` and `/v2/...` routes, including uploads for documents and covers tied to a specific trip
 
 ## `POST /auth`
 
@@ -171,7 +171,7 @@ Request body:
 
 ### `POST /auth/password/change/`
 
-Changes the authenticated user's password.
+Changes the authenticated user's password. If the server returns `429 Too Many Requests`, wait the number of seconds in `Retry-After` before trying again.
 
 Authentication: required.
 

@@ -23,8 +23,7 @@ Validation:
 
 - `username` and `email` are normalized to lowercase.
 - If `email` is omitted, it defaults to `username`.
-- Duplicate username returns a field-level validation error.
-- Duplicate email returns a generic account-creation error.
+- Duplicate usernames and email addresses return the same generic account-creation error.
 
 ```bash
 curl -X POST "https://api.tripsy.app/v1/signup" \
@@ -39,17 +38,7 @@ curl -X POST "https://api.tripsy.app/v1/signup" \
 
 Success: `201 Created` with a user profile object.
 
-Typical duplicate username error:
-
-```json
-{
-  "username": [
-    "A user with this username already exists."
-  ]
-}
-```
-
-Typical duplicate email error:
+Duplicate username or email response:
 
 ```json
 {
@@ -86,6 +75,10 @@ Writable fields:
 - `email`
 - `name`
 - `language`
+- `email_app_updates`
+- `email_subscription_discounts`
+- `email_automation_successes`
+- `email_automation_failures`
 - `calendar_emojis`
 - `calendar_hidden_categories`
 - `calendar_lodgings_all_day`
@@ -101,6 +94,7 @@ Notes:
 
 - The API always updates `last_activity_date`.
 - Subscription fields in profile responses are not writable by OAuth clients.
+- Changing the primary `email` also sets `username` to the new address.
 - `email` must not be blank.
 - `email` must not match another user primary email.
 - `email` must not match another user alternative email.
@@ -146,10 +140,10 @@ Response shape:
 
 Writable fields:
 
-- `username`
 - `first_name`
 - `last_name`
 
-Read-only field:
+Read-only fields:
 
+- `username`
 - `email`

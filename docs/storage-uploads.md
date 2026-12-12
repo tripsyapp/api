@@ -9,14 +9,14 @@ title: Storage Uploads
 
 Creates a temporary S3 upload URL.
 
-Authentication: required for documents; optional for public profile-photo and trip-cover uploads.
+Authenticate for every document upload and for any trip cover tied to a specific trip. Profile photos and trip covers without a parent can be prepared before sign-in.
 
 Request body:
 
 - `purpose` string, required: `document`, `profile_photo`, or `trip_cover`
 - `filename` string, required
 - `content_type` string, required
-- `content_length` integer: required for documents, optional for public images
+- `content_length` integer, required for every upload. Send the exact size in bytes.
 - `visibility` string: `private` for documents, `public` for public images; defaults by purpose
 - `parent_type` string: required for documents (`trip`, `activity`, `hosting`, `transportation`); optional for trip covers (`trip`)
 - `parent_id` positive integer: exact parent ID, required whenever `parent_type` is sent
@@ -29,6 +29,7 @@ Defaults:
 Validation:
 
 - Document uploads require both parent fields and an exact `content_length` from 1 to 104857600 bytes (100 MiB). The MCP inline upload tool limits files to 8 MiB and MCP upload preparation to 25 MiB.
+- Public images accept `image/jpeg`, `image/png`, `image/webp`, `image/heic`, or `image/heif`. The size must be at least one byte and at most 5 MiB for a profile photo or 20 MiB for a trip cover.
 - Parent fields must be sent together.
 - `profile_photo` must not send `parent_type` or `parent_id`.
 - `trip_cover` may omit `parent_type` and `parent_id`.
@@ -38,17 +39,19 @@ Permissions:
 
 - `document`: authenticated trip membership plus document visibility and edit permissions. Owners require active Pro; permitted collaborators do not need their own Pro.
 - `profile_photo`: no authentication required.
-- `trip_cover`: no authentication required.
+- `trip_cover`: when sending a parent, authenticate as a user who can edit that trip.
 
 ## Behavior
 
 The API returns a presigned S3 `PUT` URL. The client uploads bytes directly to S3 using `upload_url` and must send the exact headers returned by this endpoint.
 
-Do not send Tripsy auth headers to S3.
+Do not send Tripsy auth headers to S3. If image preparation returns `429 Too Many Requests`, wait the number of seconds in `Retry-After` before retrying.
 
 Profile photos and trip cover images are stored in public image storage. Use `public_url` when updating `photo_url` or `cover_image_url`.
 
 ## Profile photo example
+
+This example assumes a 12,345-byte JPEG. Replace the example size with the actual file size.
 
 ```bash
 curl -X POST "https://api.tripsy.app/v1/storage/uploads" \
@@ -56,7 +59,8 @@ curl -X POST "https://api.tripsy.app/v1/storage/uploads" \
   -d '{
     "purpose": "profile_photo",
     "filename": "avatar.jpg",
-    "content_type": "image/jpeg"
+    "content_type": "image/jpeg",
+    "content_length": 12345
   }'
 ```
 
@@ -66,14 +70,16 @@ curl -X POST "https://api.tripsy.app/v1/storage/uploads" \
   "method": "PUT",
   "headers": {
     "Content-Type": "image/jpeg",
+    "Content-Length": "12345",
     "x-amz-acl": "public-read"
   },
-  "object_key": "2a9f6b3ea63a4f0d8cb8fba0abed9d2b2a9f6b3ea63a4f0d8cb8fba0abed9d2b2a9f6b3ea63a4f0d8cb8fba0abed9d2b2a9f6b3ea63a4f0d8cb8fba0abed9d2b.jpg",
-  "bucket": "PUBLIC_PROFILE_IMAGES_BUCKET",
+  "object_key": "API_ISSUED_OBJECT_KEY.jpg",
+  "bucket": "example-profile-images",
   "purpose": "profile_photo",
   "visibility": "public",
+  "content_length": 12345,
   "expires_at": "2026-04-22T13:15:00Z",
-  "public_url": "https://cdn.example.com/profile-images/2a9f6b3ea63a4f0d8cb8fba0abed9d2b.jpg"
+  "public_url": "https://example-profile-images.s3.amazonaws.com/API_ISSUED_OBJECT_KEY.jpg"
 }
 ```
 

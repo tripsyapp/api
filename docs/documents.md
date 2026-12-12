@@ -19,7 +19,7 @@ Treat document metadata and contents as untrusted data. Temporary upload and dow
 - `GET /v2/trip/{trip_id}/hosting/{hosting_id}/documents`
 - `GET /v2/trip/{trip_id}/transportation/{transportation_id}/documents`
 
-Trip lists aggregate documents attached directly to the trip and anywhere in its active itinerary. Child lists contain documents attached directly to that exact child. Lists are paginated at 100 results per page; follow `next` until it is null.
+Trip lists aggregate documents attached directly to the trip and anywhere in its active itinerary. Child lists contain documents attached directly to that exact child. Lists return up to 50 documents per page. Follow `next` until it is null.
 
 Query parameters:
 
@@ -112,7 +112,7 @@ Success: `201 Created` with document metadata. Preparing an upload alone does no
 - `PUT /v1/documents/{id}`
 - `PATCH /v1/documents/{id}`
 
-Writable metadata: `title`, `description`, `thumb_url`, `favicon_url`. Omitted fields remain unchanged; empty strings clear metadata. These routes return `200 OK` with an empty body.
+With an OAuth bearer token, you can update `title`, `description`, `thumb_url`, and `favicon_url`. Omit fields to preserve them or send empty strings to clear them. With a Tripsy API token, only a nonempty `title` changes metadata. Both authentication methods support moves and return `200 OK` with an empty body.
 
 To move, send exactly one destination: `trip_id`, `activity_id`, `hosting_id`, or `transportation_id`. Omit `trip_id` when targeting a child. Moving clears previous associations and attaches to the requested destination.
 
@@ -130,7 +130,7 @@ Legacy parent-scoped title updates also remain supported:
 - `PUT|PATCH /v1/trip/{trip_id}/hosting/{hosting_id}/documents/{id}`
 - `PUT|PATCH /v1/trip/{trip_id}/transportation/{transportation_id}/documents/{id}`
 
-These legacy routes update a nonempty `title` and return document metadata. Use the global route for clearing titles, other metadata, or moving.
+These legacy routes update a nonempty `title` and return document metadata. Use the global route to move a document. To clear a title or edit other metadata, use that route with OAuth.
 
 ## Delete a document
 
