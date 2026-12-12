@@ -11,7 +11,6 @@ const config: Config = {
 
   organizationName: 'tripsyapp',
   projectName: 'api',
-  deploymentBranch: 'gh-pages',
   trailingSlash: false,
 
   onBrokenLinks: 'throw',

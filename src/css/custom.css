@@ -42,17 +42,6 @@
   --ifm-toc-border-color: #2a2a2a;
 }
 
-.hero {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255, 79, 69, 0.16), transparent 28rem),
-    linear-gradient(180deg, #ffffff 0%, #f8f8f8 100%);
-  color: #050505;
-}
-
-.hero .button {
-  border-radius: 999px;
-}
-
 .navbar__title {
   font-weight: 750;
   letter-spacing: 0;
@@ -118,13 +107,6 @@ code {
 
 .footer {
   border-top: 1px solid #ececec;
-}
-
-[data-theme='dark'] .hero {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255, 123, 116, 0.18), transparent 28rem),
-    linear-gradient(180deg, #090909 0%, #111111 100%);
-  color: #ffffff;
 }
 
 [data-theme='dark'] .theme-code-block,
