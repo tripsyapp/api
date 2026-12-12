@@ -4,8 +4,12 @@ This repository contains the Docusaurus site for the public Tripsy API documenta
 
 ## Local Development
 
+Use Node.js 26 LTS and its bundled npm. The minimum supported version is
+Node.js 22.13 for loading ES modules from CommonJS build tools. The site
+needs no database or extra system libraries.
+
 ```bash
-npm install
+npm ci
 npm run start
 ```
 
@@ -14,8 +18,13 @@ The local site runs at `http://localhost:3000`.
 ## Build
 
 ```bash
+npm run typecheck
 npm run build
 ```
+
+The npm overrides keep the build and development server on patched versions
+of their transitive dependencies. Recheck them when updating Docusaurus.
+Run `npm audit` and test both `npm run start` and the production build.
 
 ## Publishing
 
