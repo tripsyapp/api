@@ -224,7 +224,7 @@ Detail item:
 {
   "id": 404,
   "title": "Dinner",
-  "date": "2026-06-03T20:00:00Z",
+  "date": "2026-06-03",
   "price": 78.5,
   "currency": "EUR",
   "owner": 1,
