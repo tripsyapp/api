@@ -37,6 +37,8 @@
   --ifm-heading-color: #ffffff;
   --ifm-navbar-background-color: rgba(9, 9, 9, 0.88);
   --ifm-footer-background-color: #111111;
+  --ifm-footer-color: var(--ifm-color-emphasis-700);
+  --ifm-footer-link-color: var(--ifm-font-color-base);
   --ifm-menu-color-background-active: #1f1f1f;
   --ifm-menu-color-background-hover: #171717;
   --ifm-toc-border-color: #2a2a2a;
