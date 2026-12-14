@@ -34,11 +34,14 @@ Notes:
 - Includes trips changed directly or through nested documents, emails, permissions, activities, hostings, transportations, and expenses.
 - Collaborator trips are always included in the filtered response.
 - The v2 trip payload omits `emails` and `documents`.
-- `collaborators_count` is not returned; use `collaborators`.
+- V2 returns the count in `collaborators` and omits `collaborators_count`. The count excludes the owner and pending invitations.
+- The `guests` list includes the owner and joined collaborators. Users who can manage guests also see pending invitees. See [guest permissions](./guests.md).
 - When `deleted=true` is present, each result contains only `id`.
 
+To get the count without loading the guest list, exclude `guests` from the response.
+
 ```bash
-curl -X GET "https://api.tripsy.app/v2/trips?updatedSince=2026-03-15T00:00:00Z" \
+curl -X GET 'https://api.tripsy.app/v2/trips?updatedSince=2026-03-15T00:00:00Z&fields!=guests' \
   -H "Authorization: Token YOUR_TOKEN_HERE"
 ```
 
@@ -64,8 +67,7 @@ Success response uses the standard paginated list envelope:
       "owner": 1,
       "collaborators": 2,
       "has_dates": true,
-      "number_of_days": 0,
-      "guests": []
+      "number_of_days": 0
     }
   ]
 }
@@ -191,8 +193,12 @@ Notes on `updatedSince`:
 - Includes trips changed directly or via nested updates.
 - Collaborator trips are always included in the filtered response.
 
+With document visibility, an incremental trip response can contain both full email objects and entries with only an `id`. An ID alone means the email is unchanged within the sync window. Keep its cached content. If you need the body, [fetch the individual email](./email-and-inbox.md#read-one-original-email). The server omits `emails` and `documents` when you lack document visibility.
+
+This example requests only the trip summary and emails.
+
 ```bash
-curl -X GET "https://api.tripsy.app/v1/trips?updatedSince=2026-03-15T00:00:00Z" \
+curl -X GET "https://api.tripsy.app/v1/trips?updatedSince=2026-04-15T00:00:00Z&fields=id,name,timezone,starts_at,ends_at,emails" \
   -H "Authorization: Token YOUR_TOKEN_HERE"
 ```
 
@@ -207,7 +213,7 @@ Success response uses the custom trips envelope:
       "timezone": "Europe/Rome",
       "starts_at": "2026-06-01",
       "ends_at": "2026-06-15",
-      "emails": []
+      "emails": [{"id": 55}]
     }
   ]
 }
