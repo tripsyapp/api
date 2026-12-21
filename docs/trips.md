@@ -101,7 +101,7 @@ Notes:
 - Deleted child objects are returned only when the parent trip is still active and accessible.
 - When `deleted=true` is present, each result contains only `id`.
 - `price` and `currency` may be omitted when the caller cannot see expenses.
-- Transportation objects include `departure_apple_maps_id`, `arrival_apple_maps_id`, and `actual_transport_number`.
+- Transportation objects include `departure_apple_maps_id`, `arrival_apple_maps_id`, `actual_transport_number`, and [`flight_updated_at`](./transportations.md#flight-updates).
 
 ```bash
 curl -X GET "https://api.tripsy.app/v2/trip/42/hostings" \

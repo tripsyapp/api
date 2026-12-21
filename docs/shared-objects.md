@@ -200,6 +200,7 @@ Detail item:
   "hidden": false,
   "name": "Flight to Rome",
   "transportation_type": "airplane",
+  "flight_updated_at": 1773757800.75,
   "departure_description": "JFK",
   "departure_location_type": "airport",
   "departure_at": "2026-05-31T22:30:00Z",
