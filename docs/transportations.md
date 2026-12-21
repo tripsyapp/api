@@ -30,11 +30,19 @@ Query parameters:
       "id": 303,
       "name": "Flight to Rome",
       "transportation_type": "airplane",
+      "updated_at": "2026-03-17T14:30:00Z",
+      "flight_updated_at": 1773757800.75,
       "emails": []
     }
   ]
 }
 ```
+
+### Flight updates
+
+In v1 and v2 transportation responses, `flight_updated_at` gives the last update time for an `airplane` item in Unix seconds. Keep the fractional part when comparing updates to the same flight. Two updates can have the same whole-second `updated_at` value.
+
+This field is read-only. It is `null` for other transportation types or when the update time is unavailable. Continue to send an ISO-8601 timestamp for `updatedSince`.
 
 ## `POST /v1/trip/{trip_id}/transportations`
 

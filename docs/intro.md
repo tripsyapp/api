@@ -29,7 +29,9 @@ Request bodies use `application/json` unless an endpoint says otherwise. Respons
 
 Expense dates use `YYYY-MM-DD`, for example `2026-06-03`.
 
-Datetimes use UTC ISO-8601:
+The read-only [`flight_updated_at`](./transportations.md#flight-updates) field uses Unix seconds and can include a fractional part.
+
+Other datetimes use UTC ISO-8601.
 
 ```text
 YYYY-MM-DDTHH:MM:SSZ
