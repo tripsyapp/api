@@ -68,8 +68,6 @@ Writable fields:
 - `longitude`
 - `latitude`
 - `notes`
-- `custom_icon`
-- `custom_color`
 - `apple_maps_id`
 - `timezone`
 - `provider_location_url`

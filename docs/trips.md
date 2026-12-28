@@ -186,8 +186,10 @@ Keep the full ExactPlaces ID, including the `exactplaces:` prefix, separate from
 
 Send `null` to clear an ID. If you omit it, edits to unrelated fields such as `notes` preserve it. Changing the address, coordinates, or Apple Maps ID clears the corresponding external ID unless you include it in the same request.
 
-- For activities and hostings, changing `google_places_id` or `tripsy_unique_identifier` also clears an omitted ID. Use `tripsy_unique_identifier` for a Tripsy favorite address UUID. A UUID reserved by another user returns `400`.
+- For activities and hostings, changing `google_places_id` or `tripsy_unique_identifier` also clears an omitted ID.
 - For transportations, changing `departure_description` or `arrival_description` clears an omitted ID only on that side.
+
+To link an activity or hosting to a Tripsy favorite address, send its UUID in `tripsy_unique_identifier`. A UUID reserved by another user returns `400`. The server sets `custom_icon` and `custom_color` from the linked address. Both fields are read-only.
 
 ## `GET /v1/trips`
 

@@ -59,8 +59,6 @@ Writable fields:
 - `longitude`
 - `latitude`
 - `phone`
-- `custom_icon`
-- `custom_color`
 - `apple_maps_id`
 - `room_type`
 - `room_number`
