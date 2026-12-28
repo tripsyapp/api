@@ -101,6 +101,7 @@ Notes:
 - Deleted child objects are returned only when the parent trip is still active and accessible.
 - When `deleted=true` is present, each result contains only `id`.
 - `price` and `currency` may be omitted when the caller cannot see expenses.
+- Itinerary items can include [place identifiers](#place-identifiers).
 - Transportation objects include `departure_apple_maps_id`, `arrival_apple_maps_id`, `actual_transport_number`, and [`flight_updated_at`](./transportations.md#flight-updates).
 
 ```bash
@@ -170,6 +171,25 @@ The v1 activity, hosting, and transportation endpoints share these rules.
 - To move an item, send `update_trip` with the destination trip ID in a separate update. Other edits in that request are ignored. You must be able to edit both trips. The item owner and assignees must belong to the destination, and any attached emails must be yours.
 - Moving or deleting an item with protected expense or document data requires visibility and edit rights for that data on every affected trip.
 - A successful move returns an empty `200 OK`. A concurrent change can return `409 Conflict`.
+
+## Place identifiers
+
+Activities and hostings use `location_external_identifier`. Transportations track `departure_location_external_identifier` and `arrival_location_external_identifier` independently. You can read these fields in v1 and v2 and write them in v1.
+
+Keep the full ExactPlaces ID, including the `exactplaces:` prefix, separate from Apple Maps and Google Places IDs. An invalid identifier returns `400`. This example sets the place ID in a hosting `PATCH` request.
+
+```json
+{
+  "location_external_identifier": "exactplaces:osm:W:628990501"
+}
+```
+
+Send `null` to clear an ID. If you omit it, edits to unrelated fields such as `notes` preserve it. Changing the address, coordinates, or Apple Maps ID clears the corresponding external ID unless you include it in the same request.
+
+- For activities and hostings, changing `google_places_id` or `tripsy_unique_identifier` also clears an omitted ID.
+- For transportations, changing `departure_description` or `arrival_description` clears an omitted ID only on that side.
+
+To link an activity or hosting to a Tripsy favorite address, send its UUID in `tripsy_unique_identifier`. A UUID reserved by another user returns `400`. The server sets `custom_icon` and `custom_color` from the linked address. Both fields are read-only.
 
 ## `GET /v1/trips`
 

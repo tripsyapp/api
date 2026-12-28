@@ -106,7 +106,9 @@ Writable fields:
 - `price`
 - `currency`
 - `departure_apple_maps_id`
+- [`departure_location_external_identifier`](./trips.md#place-identifiers)
 - `arrival_apple_maps_id`
+- [`arrival_location_external_identifier`](./trips.md#place-identifiers)
 
 Use one of the following values for `transportation_type` and the `transportationType` filter.
 

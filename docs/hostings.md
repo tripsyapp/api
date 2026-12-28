@@ -59,8 +59,6 @@ Writable fields:
 - `longitude`
 - `latitude`
 - `phone`
-- `custom_icon`
-- `custom_color`
 - `apple_maps_id`
 - `room_type`
 - `room_number`
@@ -71,6 +69,8 @@ Writable fields:
 - `provider_reservation_code`
 - `provider_reservation_description`
 - `google_places_id`
+- `tripsy_unique_identifier`
+- [`location_external_identifier`](./trips.md#place-identifiers)
 - `price`
 - `currency`
 
