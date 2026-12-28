@@ -77,6 +77,8 @@ Writable fields:
 - `provider_reservation_code`
 - `provider_reservation_description`
 - `google_places_id`
+- `tripsy_unique_identifier`
+- [`location_external_identifier`](./trips.md#place-identifiers)
 - `price`
 - `currency`
 
